@@ -1,0 +1,120 @@
+{
+  "generatedAt": "2026-11-07T10:47:36.872Z",
+  "appId": "uscreen",
+  "family": "media-provider",
+  "mode": "external-seed",
+  "sourceAdapter": "factory/templates/uscreen-adapter-seed.json",
+  "templateAppId": "neutral-base",
+  "sourceSandboxFolder": "factory/neutral-base/files",
+  "candidateFolder": "apps/generated-candidates/uscreen-downloader",
+  "sharedCoreFiles": [
+    {
+      "file": "auth-ui.js",
+      "required": true,
+      "sha256": "21b91079da091ab376e2f88c0bfcf3f89f6a40e36cbb8659865b0438658f7cc5"
+    },
+    {
+      "file": "auth.js",
+      "required": true,
+      "sha256": "c556770e1163e3c5e295d44e47fb36ce46fe2d4b3d280cacb71834fa6f13195a"
+    },
+    {
+      "file": "background-bridge.js",
+      "required": true,
+      "sha256": "b48636d5ceb9bd6914bb471311729cb569353765af6ebe163368695b0177e0d6"
+    },
+    {
+      "file": "build.js",
+      "required": true,
+      "sha256": "a9363d7657735151006c1b5773d0eb830daa506cd3d036e6893a9f1da44104b7"
+    },
+    {
+      "file": "content-bridge.js",
+      "required": true,
+      "sha256": "bd72a9528c5ad9e9811bf85c0726192885cc11f4f9b55888bcc5f057aa1c2b5c"
+    },
+    {
+      "file": "download-manager.js",
+      "required": true,
+      "sha256": "c62e6caf7dd28219aa79d78551c711800ff5e7560c2158da6f060183437e8207"
+    },
+    {
+      "file": "logger.js",
+      "required": true,
+      "sha256": "bb42bf444024b78f23d4cd9ca03074775aaab4b674f62bfb315c318dce2abdda"
+    },
+    {
+      "file": "offscreen.html",
+      "required": true,
+      "sha256": "6ed4354dce986789b63dcf0a1cc2c9a6e6ab6ed1d8031cd0879faeb4a6acbb7f",
+      "overriddenAfterCopy": true,
+      "sharedCoreSha256": "011e41c40f004f80414456d769dbd25580e449ae3cd5ad1fe16b9977d2ceb8e6"
+    },
+    {
+      "file": "offscreen.js",
+      "required": true,
+      "sha256": "7a0c9f0048987c38024332182c76accb7dd35d28541a6a2a3e4b36459edb1f3f"
+    },
+    {
+      "file": "player-button.js",
+      "required": true,
+      "sha256": "06e24c917829689c831f8682c8754733c4f37227e6b2cd0815e613705183c7da"
+    },
+    {
+      "file": "popup.js",
+      "required": true,
+      "sha256": "eb60222e5589342f8f2ba56b6d1a116059f4d4fdb4558c108ee73b99d5f552ae"
+    },
+    {
+      "file": "trial-banner.js",
+      "required": true,
+      "sha256": "08f51feaa1fe9266037ecc756091b5c510879c896e683b2a9522cc5f65afbcc0"
+    },
+    {
+      "file": "update-notifier.js",
+      "required": true,
+      "sha256": "ccd0967f1635c16836939c12c0e812ace205d6acc73d47aceeab80aa23a62263"
+    },
+    {
+      "file": "site-access.js",
+      "required": false,
+      "sha256": "fe63befa563b628cd73aa75ac96df43ed9493a2ed0bc7d29c6a6cfcd7e32c424"
+    }
+  ],
+  "generatedSurfaces": [
+    "manifest.json",
+    "package.json",
+    "offscreen.html",
+    "popup.html",
+    "site-config.js"
+  ],
+  "siteAdapterFiles": [
+    {
+      "file": "site-adapter.js",
+      "source": "generated-stub"
+    },
+    {
+      "file": "background-enhanced.js",
+      "source": "generated-stub"
+    },
+    {
+      "file": "content.js",
+      "source": "generated-stub"
+    },
+    {
+      "file": "inject.js",
+      "source": "generated-stub"
+    }
+  ],
+  "familyRuntimeFiles": [
+    "provider-runtime.js",
+    "provider-mux-v1.js",
+    "provider-offscreen.js"
+  ],
+  "guardrails": {
+    "outputRootRequired": true,
+    "writesRequireFlag": true,
+    "sandboxCohortProtected": true,
+    "productionFoldersProtected": true
+  }
+}

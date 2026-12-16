@@ -1,0 +1,156 @@
+{
+  "appId": "uscreen",
+  "folderName": "uscreen-downloader",
+  "family": "media-provider",
+  "generatedAt": "2026-11-07T10:47:36.872Z",
+  "sourceAppFolder": "factory/neutral-base/files",
+  "candidateFolder": "apps/generated-candidates/uscreen-downloader",
+  "sourceAdapter": "factory/templates/uscreen-adapter-seed.json",
+  "templateAppId": "neutral-base",
+  "manifest": {
+    "name": "Downloader for Uscreen",
+    "description": "Download videos from Uscreen video storefronts you can watch as MP4. Fast, private, one click.",
+    "version": "1.0.7",
+    "permissions": [
+      "downloads",
+      "activeTab",
+      "storage",
+      "notifications",
+      "contextMenus",
+      "tabs",
+      "scripting",
+      "offscreen",
+      "webRequest",
+      "declarativeNetRequest"
+    ],
+    "hostPermissions": [
+      "https://api.github.com/*",
+      "https://auth.serp.co/*",
+      "https://*.uscreen.io/*",
+      "https://*.uscreen.tv/*",
+      "https://*.jumpropedudes.tv/*",
+      "https://*.artforkidshub.tv/*",
+      "https://ondemand.jazzercise.com/*",
+      "https://*.means.tv/*",
+      "https://*.gsopera.tv/*",
+      "https://watch.filmmakersacademy.com/*",
+      "https://practice.lytyoga.com/*",
+      "https://lab.mtntough.com/*",
+      "https://*.growwithjo.com/*",
+      "https://*.uscreencdn.com/*",
+      "https://stream.mux.com/*",
+      "https://*.mux.com/*"
+    ],
+    "matches": [
+      "https://*.uscreen.io/*",
+      "https://*.uscreen.tv/*",
+      "https://*.jumpropedudes.tv/*",
+      "https://*.artforkidshub.tv/*",
+      "https://ondemand.jazzercise.com/*",
+      "https://*.means.tv/*",
+      "https://*.gsopera.tv/*",
+      "https://watch.filmmakersacademy.com/*",
+      "https://practice.lytyoga.com/*",
+      "https://lab.mtntough.com/*",
+      "https://*.growwithjo.com/*"
+    ],
+    "contentScripts": [
+      {
+        "matches": [
+          "https://*.uscreen.io/*",
+          "https://*.uscreen.tv/*",
+          "https://*.jumpropedudes.tv/*",
+          "https://*.artforkidshub.tv/*",
+          "https://ondemand.jazzercise.com/*",
+          "https://*.means.tv/*",
+          "https://*.gsopera.tv/*",
+          "https://watch.filmmakersacademy.com/*",
+          "https://practice.lytyoga.com/*",
+          "https://lab.mtntough.com/*",
+          "https://*.growwithjo.com/*"
+        ],
+        "js": [
+          "site-config.js",
+          "logger.js",
+          "download-manager.js",
+          "content-bridge.js",
+          "provider-runtime.js",
+          "provider-mux-v1.js",
+          "site-adapter.js",
+          "content.js",
+          "player-button.js"
+        ],
+        "runAt": "document_idle"
+      }
+    ],
+    "backgroundServiceWorker": "background-enhanced.js",
+    "backgroundType": "module",
+    "actionPopup": "popup.html",
+    "actionTitle": "Downloader for Uscreen",
+    "webAccessibleResources": [
+      {
+        "resources": [
+          "inject.js",
+          "styles/download-manager.css",
+          "styles/player-button.css"
+        ],
+        "matches": [
+          "<all_urls>"
+        ]
+      },
+      {
+        "resources": [
+          "offscreen.html",
+          "offscreen.js"
+        ],
+        "matches": [
+          "<all_urls>"
+        ]
+      },
+      {
+        "resources": [
+          "modules/**/*"
+        ],
+        "matches": [
+          "<all_urls>"
+        ]
+      }
+    ]
+  },
+  "siteConfig": {
+    "siteName": "Uscreen",
+    "popupTitle": "Downloader for Uscreen",
+    "activationTitle": "Activate Video Downloader for Uscreen",
+    "entitlement": "uscreen-downloader",
+    "storagePrefix": "uscreen-downloader",
+    "authBaseUrl": "https://auth.serp.co",
+    "productUrl": "https://apps.serp.co/uscreen-downloader",
+    "repoOwner": "serpapps",
+    "repoName": "uscreen-downloader",
+    "brandAccent": "#5b4cf0",
+    "brandAccentHover": "#4a3cd6",
+    "logLevel": "debug"
+  },
+  "qa": {
+    "exampleUrl": "https://jumpropedudes.tv/programs/welcome-to-the-jrd-app",
+    "actions": [
+      {
+        "type": "clickPlayer",
+        "selectors": [
+          "video",
+          "[class*=\"player\"]",
+          "[class*=\"play\"]",
+          "button[aria-label*=\"lay\"]"
+        ],
+        "clicks": 1,
+        "waitAfterMs": 4000,
+        "fallbackPoints": [
+          {
+            "x": 640,
+            "y": 360
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "manifest_version": 3,
+  "name": "Downloader for Uscreen",
+  "description": "Download videos from Uscreen video storefronts you can watch as MP4. Fast, private, one click.",
+  "version": "1.0.7",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "downloads",
+    "activeTab",
+    "storage",
+    "notifications",
+    "contextMenus",
+    "tabs",
+    "scripting",
+    "offscreen",
+    "webRequest",
+    "declarativeNetRequest"
+  ],
+  "host_permissions": [
+    "https://api.github.com/*",
+    "https://auth.serp.co/*",
+    "https://*.uscreen.io/*",
+    "https://*.uscreen.tv/*",
+    "https://*.jumpropedudes.tv/*",
+    "https://*.artforkidshub.tv/*",
+    "https://ondemand.jazzercise.com/*",
+    "https://*.means.tv/*",
+    "https://*.gsopera.tv/*",
+    "https://watch.filmmakersacademy.com/*",
+    "https://practice.lytyoga.com/*",
+    "https://lab.mtntough.com/*",
+    "https://*.growwithjo.com/*",
+    "https://*.uscreencdn.com/*",
+    "https://stream.mux.com/*",
+    "https://*.mux.com/*"
+  ],
+  "optional_host_permissions": [
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background-enhanced.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.uscreen.io/*",
+        "https://*.uscreen.tv/*",
+        "https://*.jumpropedudes.tv/*",
+        "https://*.artforkidshub.tv/*",
+        "https://ondemand.jazzercise.com/*",
+        "https://*.means.tv/*",
+        "https://*.gsopera.tv/*",
+        "https://watch.filmmakersacademy.com/*",
+        "https://practice.lytyoga.com/*",
+        "https://lab.mtntough.com/*",
+        "https://*.growwithjo.com/*"
+      ],
+      "js": [
+        "site-config.js",
+        "logger.js",
+        "download-manager.js",
+        "content-bridge.js",
+        "provider-runtime.js",
+        "provider-mux-v1.js",
+        "site-adapter.js",
+        "content.js",
+        "player-button.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Downloader for Uscreen",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "inject.js",
+        "styles/download-manager.css",
+        "styles/player-button.css"
+      ],
+      "matches": [
+        "https://*.uscreen.io/*",
+        "https://*.uscreen.tv/*",
+        "https://*.jumpropedudes.tv/*",
+        "https://*.artforkidshub.tv/*",
+        "https://ondemand.jazzercise.com/*",
+        "https://*.means.tv/*",
+        "https://*.gsopera.tv/*",
+        "https://watch.filmmakersacademy.com/*",
+        "https://practice.lytyoga.com/*",
+        "https://lab.mtntough.com/*",
+        "https://*.growwithjo.com/*",
+        "https://*/*"
+      ]
+    },
+    {
+      "resources": [
+        "offscreen.html",
+        "offscreen.js"
+      ],
+      "matches": [
+        "https://*.uscreen.io/*",
+        "https://*.uscreen.tv/*",
+        "https://*.jumpropedudes.tv/*",
+        "https://*.artforkidshub.tv/*",
+        "https://ondemand.jazzercise.com/*",
+        "https://*.means.tv/*",
+        "https://*.gsopera.tv/*",
+        "https://watch.filmmakersacademy.com/*",
+        "https://practice.lytyoga.com/*",
+        "https://lab.mtntough.com/*",
+        "https://*.growwithjo.com/*",
+        "https://*/*"
+      ]
+    },
+    {
+      "resources": [
+        "modules/**/*"
+      ],
+      "matches": [
+        "https://*.uscreen.io/*",
+        "https://*.uscreen.tv/*",
+        "https://*.jumpropedudes.tv/*",
+        "https://*.artforkidshub.tv/*",
+        "https://ondemand.jazzercise.com/*",
+        "https://*.means.tv/*",
+        "https://*.gsopera.tv/*",
+        "https://watch.filmmakersacademy.com/*",
+        "https://practice.lytyoga.com/*",
+        "https://lab.mtntough.com/*",
+        "https://*.growwithjo.com/*",
+        "https://*/*"
+      ]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self';"
+  }
+}
